@@ -69,3 +69,26 @@ start = "ccls"
 
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Build Metronome"
+
+[[workflows.workflow]]
+name = "Build Metronome"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd metronome && export PATH=$PWD/../CEdev/bin:$PATH && make"
+
+[workflows.workflow.metadata]
+outputType = "console"
